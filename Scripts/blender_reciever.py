@@ -7,6 +7,7 @@ import math
 
 class BlenderReceiver:
     def __init__(self, host='localhost', port=5555):
+        
         self.host = host
         self.port = port
         self.running = False
@@ -20,15 +21,14 @@ class BlenderReceiver:
         self.body_bone = self.main_armature.pose.bones.get("Body")
 
     def bone_setup(self):
-        #self.main_armature = bpy.data.objects.get("Armature")
+
         if self.main_armature is None:
             print("Main armature not found")
         else:
-            #self.head_bone = self.main_armature.pose.bones.get("Head")
+
             if self.head_bone is None:
                 print("Error: No 'Head' bone found!")
 
-            #self.body_bone = self.main_armature.pose.bones.get("Body")
             if self.body_bone is None:
                 print("Error: No 'Body' Bone found!")
         
@@ -88,15 +88,18 @@ class BlenderReceiver:
                 pitch_rad = math.radians(all_data['pitch'])
                 roll_rad = math.radians(all_data['roll'])
 
-                self.head_bone.rotation_euler = Euler((roll_rad * 0.75 , yaw_rad *6 ,(pitch_rad - 0.17)*(-5) ), 'XYZ')
+                self.head_bone.rotation_euler = Euler((roll_rad * 0.75 ,yaw_rad *5 ,pitch_rad *(-6) + 0.4  ), 'XYZ')
+                               
                 
             if self.main_armature and self.body_bone:
                 shoulder_rad = math.radians(all_data['Shoulder'])
                 self.body_bone.rotation_euler = Euler((shoulder_rad*(-1), 0, 0), 'XYZ')
 
-
+            #this part is commented since for now we don't have mouth and eye data
+            """
             mouth_length = all_data['mouth_open']
             mouth_material = bpy.data.materials["Mouth"].node_tree.nodes["Image Texture"]
+
 
             if mouth_length < 1.2 :
                 mouth_material.image_user.frame_offset = 0
@@ -105,16 +108,22 @@ class BlenderReceiver:
             else:
                 mouth_material.image_user.frame_offset = 1
 
+            #bpy.data.materials["RightEye"].node_tree.nodes["Value"].outputs[0].default_value = 0
 
-            left_material = bpy.data.materials["LeftEye"].node_tree.nodes["Image Texture"]
-            right_material = bpy.data.materials["RightEye"].node_tree.nodes["Image Texture"]
+            right_material = bpy.data.materials["RightEye"].node_tree.nodes["Value"]
+            left_material = bpy.data.materials["LeftEye"].node_tree.nodes["Value"]
 
             if all_data['Left_eye'] == True:
-                left_material.image_user.frame_offset = 0
+                left_material.outputs[0].default_value = 0
             else:
-                left_material.image_user.frame_offset = -1
+                left_material.outputs[0].default_value = 1
 
             if all_data['Right_eye'] == True :
-                right_material.image_user.frame_offset = 0
+                #right_material.image_user.frame_offset = 0
+                right_material.outputs[0].default_value = 0
+                
+
             else:
-                right_material.image_user.frame_offset = -1
+                #right_material.image_user.frame_offset = -1
+                 right_material.outputs[0].default_value = 1
+                 """

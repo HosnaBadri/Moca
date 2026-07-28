@@ -30,15 +30,14 @@ class BlinkDetector:
         }
 
 def calculate_head_pose(landmarks):
-    nose_tip = landmarks[1]
-    eye_between = landmarks[6]
-    chin = landmarks[152]
-    left_eye = landmarks[33]
-    right_eye = landmarks[263]
+    nose_tip = landmarks[0][0]
+    left_eye = landmarks[0][8]
+    right_eye = landmarks[0][7]
+
+    eye_between = (left_eye.x + right_eye.x)/2
     
-    eye_distance = abs(right_eye.x - left_eye.x)
-    nose_to_left = abs(eye_between.x - left_eye.x)
-    nose_to_right = abs(eye_between.x - right_eye.x)
+    nose_to_left = abs(nose_tip.x - left_eye.x)
+    nose_to_right = abs(nose_tip.x - right_eye.x)
     yaw = (nose_to_right - nose_to_left) * 100
     
     pitch = (nose_tip.y - ((left_eye.y + right_eye.y) / 2)) * 100
@@ -50,14 +49,14 @@ def calculate_head_pose(landmarks):
     return yaw, pitch , roll
 
 def calculate_mouth_openness(landmarks):
-    upper_lip = landmarks[13]
-    lower_lip = landmarks[14]
+    upper_lip = landmarks[0][13]
+    lower_lip = landmarks[0][14]
     return abs(upper_lip.y - lower_lip.y) * 100
 
 def calculate_shoulders(pose_landmarks):
 
-    right_shoulder = pose_landmarks[11]
-    left_shoulder = pose_landmarks[12]
+    right_shoulder = pose_landmarks[0][11]
+    left_shoulder = pose_landmarks[0][12]
 
     shoulder_rotation = math.atan2(left_shoulder.y - right_shoulder.y, 
                                     left_shoulder.x - right_shoulder.x)

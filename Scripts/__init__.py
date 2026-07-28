@@ -10,7 +10,7 @@ bl_info = {
 
 
 import sys
-sys.path.append('D:\Software_Projects\Moca\Scripts')
+sys.path.append(f'D:\Software_Projects\Moca\Scripts')
 
 import subprocess
 import bpy
